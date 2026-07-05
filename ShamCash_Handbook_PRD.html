@@ -232,6 +232,15 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   .sign .nm{ margin-top:14px; }
 }
 </style>
+<style>
+@media print{
+  section.sec:last-of-type{ margin-top:12px; }
+  .road{ gap:8px; }
+  .rstep .rb{ padding:9px 13px; }
+  .signs{ margin-top:10px; }
+  .sign .nm{ margin-top:14px; }
+}
+</style>
 </head>
 <body>
 
@@ -260,7 +269,7 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
     <tbody><tr><td class="k">اسم المنتج</td><td>دليل موظف خدمة العملاء المصغّر (ShamCash Mini Handbook)</td></tr>
     <tr><td class="k">نوع الوثيقة</td><td>وثيقة متطلبات منتج (PRD) — تصف الإصدار الثاني المُنجَز والمقترحات المستقبلية</td></tr>
     <tr><td class="k">الجهة المالكة</td><td>إدارة خدمة العملاء — شام كاش</td></tr>
-    <tr><td class="k">الجمهور المستهدف</td><td>موظفو مراكز خدمة العملاء بجميع أدوارهم، والمشرفون الفيزيائيون</td></tr>
+    <tr><td class="k">الجمهور المستهدف</td><td>موظفو مراكز خدمة العملاء بجميع أدوارهم، والمشرفون الفيزيائيون ,حالياََ</td></tr>
     <tr><td class="k">المُخرَج النهائي</td><td>ملف <b>HTML</b> واحد مستقلّ بالكامل (≈ 0.9 ميغابايت) يعمل على أي متصفح دون إنترنت</td></tr>
   </tbody></table>
 </div>
@@ -336,11 +345,15 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
 <!-- ================= 5. PERSONAS ================= -->
 <section class="sec avoid">
   <div class="sec-h"><span class="num">5</span><h2>المستخدمون المستهدفون</h2><span class="en">Target Users</span></div>
-  <div class="two">
+  <div class="personas">
     <div class="persona">
       <div class="pic" style="background:linear-gradient(135deg,#1d4ed8,#2563eb);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
       <h4>موظفو البطاقات العامة</h4>
       <p>يستقبلون ويعالجون طلبات الإنشاء والتوثيق والاسترداد. يحتاجون خطوات واضحة وسريعة الاسترجاع أثناء وجود العميل أمامهم.</p>
+    </div><div class="persona">
+      <div class="pic" style="background:linear-gradient(135deg,#0d9488,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
+      <h4>موظفو شكاوي الرصيد</h4>
+      <p>صلة الوصل مع قسم المتابعة القانوني للمساعدة في حل شكاوي الرصيد وأرشفتها. يحتاجون مرجعًا لحالات التجميد والحالات الأمنية.</p>
     </div>
     
     <div class="persona">
@@ -433,7 +446,7 @@ M400 خدمات أخرى)، قسم النساء (F100–F400 بالتقسيم ن
   <div class="ftable">
     <table>
       <tbody><tr><th style="width:30%;">الخطر</th><th style="width:20%;">الأثر</th><th>التخفيف المقترح</th></tr>
-      <tr><td class="cell"><b>تقادم المحتوى</b> عند تغيّر الإجراءات أو إصدار التطبيق</td><td class="cell">معلومات مضلّلة للموظف</td><td class="cell">اعتماد مالك محتوى واحد، ورقم إصدار ظاهر على الغلاف، ومراجعة دورية (شهرية أو عند كل تغيير إجرائي).</td></tr>
+      <tr><td class="cell"><b>التعديل وتقادم المحتوى</b> عند تغيّر الإجراءات أو إصدار التطبيق</td><td class="cell">معلومات مضلّلة للموظف</td><td class="cell">اعتماد مالك محتوى واحد، ورقم إصدار ظاهر على الغلاف، ومراجعة دورية (شهرية أو عند كل تغيير إجرائي).</td></tr>
       <tr><td class="cell"><b>تداول نسخ قديمة</b> بعد صدور تحديث</td><td class="cell">تفاوت بين المراكز</td><td class="cell">قناة توزيع واحدة معتمدة، وإشعار بسحب النسخ السابقة عند كل إصدار.</td></tr>
       <tr><td class="cell"><b>تسرّب الوثيقة</b> خارج الشركة</td><td class="cell">كشف إجراءات داخلية</td><td class="cell">وسم «داخلي · سري» الظاهر، وتوزيع محصور بقنوات الشركة، وتذكير الموظفين بسياسة السرّية.</td></tr>
       <tr><td class="cell"><b>غياب تتبّع الاطّلاع</b> (من قرأ الدليل؟)</td><td class="cell">صعوبة قياس الالتزام</td><td class="cell">حل مرحلي: إقرار قراءة موقّع من الموظف؛ والحل الجذري ضمن خارطة الطريق (نسخة ويب داخلية بتتبّع).</td></tr>
@@ -468,7 +481,7 @@ M400 خدمات أخرى)، قسم النساء (F100–F400 بالتقسيم ن
   <p class="lead">تُعتمد هذه الوثيقة والإصدار الثاني من الدليل بتوقيع الجهات التالية:</p>
   <div class="signs">
     <div class="sign"><span class="role">مُعِدّ الوثيقة</span><div class="nm"></div><div class="lbl"><span>الاسم والتوقيع</span><span>التاريخ</span></div></div>
-    <div class="sign"><span class="role">مدير خدمة العملاء</span><div class="nm"></div><div class="lbl"><span>الاسم والتوقيع</span><span>التاريخ</span></div></div>
+    <div class="sign"><span class="role">مدقق الوثيقة</span><div class="nm"></div><div class="lbl"><span>الاسم والتوقيع</span><span>التاريخ</span></div></div>
     <div class="sign"><span class="role">الإدارة العليا</span><div class="nm"></div><div class="lbl"><span>الاسم والتوقيع</span><span>التاريخ</span></div></div>
   </div>
 </section>
