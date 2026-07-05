@@ -1,6 +1,6 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وثيقة متطلبات المنتج · دليل موظف خدمة العملاء المصغّر · شام كاش</title>
@@ -223,6 +223,15 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   font-size:10.5px; color:var(--faint);
 }
 </style>
+<style>
+@media print{
+  section.sec:last-of-type{ margin-top:12px; }
+  .road{ gap:8px; }
+  .rstep .rb{ padding:9px 13px; }
+  .signs{ margin-top:10px; }
+  .sign .nm{ margin-top:14px; }
+}
+</style>
 </head>
 <body>
 
@@ -234,7 +243,9 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   </div>
   <span class="doc-kind">وثيقة متطلبات المنتج · Product Requirements Document</span>
   <h1>دليل موظف خدمة العملاء المصغّر — الإصدار الثاني</h1>
-  <p class="sub">مرجع داخلي تفاعلي موحّد لموظفي مراكز خدمة العملاء، يدمج إجراءات التشغيل اليومية مع الدليل الكامل لتوثيق الحساب الشخصي في تطبيق واحد خفيف يعمل دون اتصال بالإنترنت.</p>
+  <p class="sub">مرجع داخلي تفاعلي موحّد لموظفي مراكز خدمة العملاء، يدمج
+ إجراءات التشغيل اليومية مع الدليل الكامل لتوثيق الحساب الشخصي في تطبيق 
+واحد خفيف يعمل دون اتصال بالإنترنت.</p>
   <div class="cover-meta">
     <span class="chip">الإصدار: V2.0</span>
     <span class="chip">التاريخ: 4 تموز 2026</span>
@@ -246,29 +257,35 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
 <!-- ================= DOC INFO ================= -->
 <div class="info-table avoid">
   <table>
-    <tr><td class="k">اسم المنتج</td><td>دليل موظف خدمة العملاء المصغّر (ShamCash Mini Handbook)</td></tr>
+    <tbody><tr><td class="k">اسم المنتج</td><td>دليل موظف خدمة العملاء المصغّر (ShamCash Mini Handbook)</td></tr>
     <tr><td class="k">نوع الوثيقة</td><td>وثيقة متطلبات منتج (PRD) — تصف الإصدار الثاني المُنجَز والمقترحات المستقبلية</td></tr>
     <tr><td class="k">الجهة المالكة</td><td>إدارة خدمة العملاء — شام كاش</td></tr>
     <tr><td class="k">الجمهور المستهدف</td><td>موظفو مراكز خدمة العملاء بجميع أدوارهم، والمشرفون الفيزيائيون</td></tr>
     <tr><td class="k">المُخرَج النهائي</td><td>ملف <b>HTML</b> واحد مستقلّ بالكامل (≈ 0.9 ميغابايت) يعمل على أي متصفح دون إنترنت</td></tr>
-  </table>
+  </tbody></table>
 </div>
 
 <!-- ================= 1. EXEC SUMMARY ================= -->
 <section class="sec avoid">
   <div class="sec-h"><span class="num">1</span><h2>الملخّص التنفيذي</h2><span class="en">Executive Summary</span></div>
-  <p class="lead">يعتمد موظفو مراكز خدمة العملاء حاليًا على معلومات متفرّقة (ملاحظات ورقية، ملفات منفصلة، وخبرة شفهية) لتنفيذ الإجراءات اليومية، ما يؤدي إلى تفاوت في الإجابات وأخطاء إجرائية — أبرزها رفض طلبات توثيق الحساب لأسباب يمكن تفاديها. يقدّم هذا المشروع <b>مرجعًا تفاعليًا موحّدًا</b> يجمع في واجهة واحدة: مصفوفة رموز البطاقات، أدوار الموظفين وصلاحياتهم، البروتوكولات التشغيلية مع أدلة تفصيلية لكل إجراء، وأنواع الحسابات والحالات الأمنية.</p>
-  <p class="lead" style="margin-top:8px;">الإضافة الجوهرية في الإصدار الثاني هي <b>دمج «دليل توثيق الحساب الشخصي» الكامل</b> — بخطواته وأمثلة المطابقة والأخطاء الشائعة وقائمة التحقّق — داخل صفحة تفصيلية مخصّصة ضمن إجراء «توثيق حساب»، بعد إعادة تصميمه ليطابق الهوية البصرية الرسمية لشام كاش (الأزرق الملكي والتركواز).</p>
+  <p class="lead">يعتمد موظفو مراكز خدمة العملاء حاليًا على معلومات 
+متفرّقة (ملاحظات ورقية، ملفات منفصلة، وخبرة شفهية) لتنفيذ الإجراءات 
+اليومية، ما يؤدي إلى تفاوت في الإجابات وأخطاء إجرائية — أبرزها رفض طلبات
+ توثيق الحساب لأسباب يمكن تفاديها. يقدّم هذا المشروع <b>مرجعًا تفاعليًا موحّدًا</b>
+ يجمع في واجهة واحدة: مصفوفة رموز البطاقات، أدوار الموظفين وصلاحياتهم، 
+البروتوكولات التشغيلية مع أدلة تفصيلية لكل إجراء، وأنواع الحسابات 
+والحالات الأمنية.</p>
+  
 </section>
 
 <!-- ================= 2. PROBLEM ================= -->
 <section class="sec avoid">
   <div class="sec-h"><span class="num">2</span><h2>الخلفية والمشكلة</h2><span class="en">Problem Statement</span></div>
   <div class="blist">
-    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="t"><b>تشتّت المعرفة التشغيلية:</b> الإجراءات موزّعة بين وثائق منفصلة وخبرات فردية، ولا يوجد مصدر واحد معتمد يعود إليه الموظف أثناء خدمة العميل.</span></div>
-    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="t"><b>ارتفاع نسبة رفض طلبات التوثيق:</b> معظم حالات الرفض ناتجة عن أخطاء متكرّرة معروفة (عدم مطابقة الاسم حرفًا بحرف، صور غير واضحة، تطبيق غير محدّث) كان يمكن تفاديها لو توفّر دليل واضح أمام الموظف.</span></div>
-    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="t"><b>بطء تأهيل الموظفين الجدد:</b> يعتمد التدريب على المرافقة الشخصية، ما يستهلك وقت الموظفين الخبراء ويؤخّر جاهزية الموظف الجديد.</span></div>
-    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="t"><b>قيود بيئة العمل:</b> لا يمكن الاعتماد على أدوات سحابية أو اتصال دائم بالإنترنت داخل المراكز، ما يستبعد الحلول التقليدية (ويكي داخلي، مستندات مشتركة).</span></div>
+    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span><span class="t"><b>تشتّت المعرفة التشغيلية:</b> الإجراءات موزّعة بين وثائق منفصلة وخبرات فردية، ولا يوجد مصدر واحد معتمد يعود إليه الموظف أثناء خدمة العميل.</span></div>
+    
+    <div class="bitem"><span class="dot warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span><span class="t"><b>بطء تأهيل الموظفين الجدد:</b> يعتمد التدريب على المرافقة الشخصية، ما يستهلك وقت الموظفين الخبراء ويؤخّر جاهزية الموظف الجديد.</span></div>
+    
   </div>
 </section>
 
@@ -277,15 +294,15 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">3</span><h2>الأهداف ومؤشرات النجاح</h2><span class="en">Goals &amp; Success Metrics</span></div>
   <div class="ftable">
     <table>
-      <tr><th style="width:34%;">الهدف</th><th>مؤشر القياس المقترح</th><th style="width:22%;">المستهدف المقترح</th></tr>
-      <tr><td class="cell"><b>توحيد الإجراءات</b> بين جميع الموظفين والمراكز</td><td class="cell">نسبة الحالات المعالَجة وفق الإجراء المعتمد (عبر تقييم عيّنات المشرف)</td><td class="cell">&ge; 95%</td></tr>
-      <tr><td class="cell"><b>خفض نسبة رفض طلبات التوثيق</b> المقدَّمة عبر المراكز</td><td class="cell">نسبة الطلبات المرفوضة لأسباب شكلية (مطابقة الاسم، جودة الصور)</td><td class="cell">انخفاض 50% خلال ربع</td></tr>
+      <tbody><tr><th style="width:34%;">الهدف</th><th>مؤشر القياس المقترح</th><th style="width:22%;">المستهدف المقترح</th></tr>
+      <tr><td class="cell"><b>توحيد الإجراءات</b> بين جميع الموظفين والمراكز</td><td class="cell">نسبة الحالات المعالَجة وفق الإجراء المعتمد (عبر تقييم عيّنات المشرف)</td><td class="cell">≥ 95%</td></tr>
+      
       <tr><td class="cell"><b>تسريع تأهيل الموظفين الجدد</b></td><td class="cell">المدة حتى الاستقلالية التشغيلية للموظف الجديد</td><td class="cell">انخفاض من أسابيع إلى أيام</td></tr>
-      <tr><td class="cell"><b>تقليل التصعيد غير الضروري</b> إلى المشرف الفيزيائي</td><td class="cell">عدد الاستفسارات الإجرائية المرفوعة للمشرف أسبوعيًا</td><td class="cell">انخفاض 30%</td></tr>
-    </table>
+      <tr><td class="cell"><b>تقليل الاسناد غير الضروري</b> إلى المشرف الفيزيائي</td><td class="cell">عدد الاستفسارات الإجرائية المرفوعة للمشرف أسبوعيًا</td><td class="cell">انخفاض 30%</td></tr>
+    </tbody></table>
   </div>
   <div class="callout">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 8v4M12 15.5v.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"></circle><path d="M12 8v4M12 15.5v.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"></path></svg></div>
     <div><h4>ملاحظة</h4><p>المستهدفات أعلاه <b>مقترحة كنقطة انطلاق</b> وتُضبط بعد قياس خط الأساس الفعلي خلال أول شهر من التطبيق.</p></div>
   </div>
 </section>
@@ -295,7 +312,7 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">4</span><h2>نطاق المشروع</h2><span class="en">Scope</span></div>
   <div class="two">
     <div class="scope in">
-      <h4><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> ضمن النطاق (الإصدار الثاني)</h4>
+      <h4><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg> ضمن النطاق (الإصدار الثاني)</h4>
       <ul>
         <li>مرجع تفاعلي من أربعة أقسام يغطي كامل العمل اليومي للمراكز.</li>
         <li>دمج دليل توثيق الحساب الشخصي كاملًا كصفحة تفصيلية.</li>
@@ -305,7 +322,7 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
       </ul>
     </div>
     <div class="scope out">
-      <h4><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> خارج النطاق (مرشّح لإصدارات لاحقة)</h4>
+      <h4><svg viewBox="0 0 24 24" fill="none"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg> خارج النطاق (مرشّح لإصدارات لاحقة)</h4>
       <ul>
         <li>الربط المباشر بأنظمة التشغيل الداخلية أو قواعد البيانات.</li>
         <li>إدارة صلاحيات دخول أو تسجيل هوية القارئ.</li>
@@ -319,19 +336,15 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
 <!-- ================= 5. PERSONAS ================= -->
 <section class="sec avoid">
   <div class="sec-h"><span class="num">5</span><h2>المستخدمون المستهدفون</h2><span class="en">Target Users</span></div>
-  <div class="personas">
+  <div class="two">
     <div class="persona">
-      <div class="pic" style="background:linear-gradient(135deg,#1d4ed8,#2563eb);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+      <div class="pic" style="background:linear-gradient(135deg,#1d4ed8,#2563eb);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
       <h4>موظفو البطاقات العامة</h4>
       <p>يستقبلون ويعالجون طلبات الإنشاء والتوثيق والاسترداد. يحتاجون خطوات واضحة وسريعة الاسترجاع أثناء وجود العميل أمامهم.</p>
     </div>
+    
     <div class="persona">
-      <div class="pic" style="background:linear-gradient(135deg,#0d9488,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-      <h4>موظفو شكاوي الرصيد</h4>
-      <p>صلة الوصل مع الجهات القانونية لحلّ شكاوي الرصيد وأرشفتها. يحتاجون مرجعًا لحالات التجميد والحالات الأمنية.</p>
-    </div>
-    <div class="persona">
-      <div class="pic" style="background:linear-gradient(135deg,#1e40af,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div class="pic" style="background:linear-gradient(135deg,#1e40af,#14b8a6);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
       <h4>المشرف الفيزيائي</h4>
       <p>صاحب الصلاحيات الاستثنائية (الوكالات، الكتب الحكومية، تحرير الرقم الوطني). يستخدم الدليل مرجعًا للتدريب وضبط الجودة.</p>
     </div>
@@ -343,15 +356,32 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">6</span><h2>المتطلبات الوظيفية</h2><span class="en">Functional Requirements</span></div>
   <div class="ftable avoid">
     <table>
-      <tr><th style="width:64px;">الرمز</th><th>الوصف</th><th style="width:86px;">الأولوية</th><th style="width:74px;">الحالة</th></tr>
-      <tr><td class="rid">FR-01</td><td class="cell"><b>قسم أنواع البطاقات:</b> عرض مصفوفة الرموز — قسم الرجال (M100 استرداد، M200 إنشاء، M300 توثيق، M400 خدمات أخرى)، قسم النساء (F100–F400 بالتقسيم نفسه)، والبطاقات المشتركة (B1 شكاوي رصيد).</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
-      <tr><td class="rid">FR-02</td><td class="cell"><b>قسم الأدوار والصلاحيات:</b> بطاقات مميّزة للأدوار الثلاثة، مع إبراز الصلاحيات الاستثنائية للمشرف الفيزيائي (الحالات الاستثنائية، تحرير الرقم الوطني، نظام تقارير الموظفين).</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
+      <tbody><tr><th style="width:64px;">الرمز</th><th>الوصف</th><th style="width:86px;">الأولوية</th><th style="width:74px;">الحالة</th></tr>
+      <tr><td class="rid">FR-01</td><td class="cell"><b>قسم أنواع البطاقات:</b>
+ عرض مصفوفة الرموز — قسم الرجال (M100 استرداد، M200 إنشاء، M300 توثيق، 
+M400 خدمات أخرى)، قسم النساء (F100–F400 بالتقسيم نفسه)، والبطاقات 
+المشتركة (B1 شكاوي رصيد).</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
+      <tr><td class="rid">FR-02</td><td class="cell"><b>قسم الأدوار والصلاحيات:</b>
+ بطاقات مميّزة للأدوار الثلاثة، مع إبراز الصلاحيات الاستثنائية للمشرف 
+الفيزيائي (الحالات الاستثنائية، تحرير الرقم الوطني، نظام تقارير 
+الموظفين).</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
       <tr><td class="rid">FR-03</td><td class="cell"><b>قسم البروتوكولات:</b> عرض الوثائق المقبولة (الهوية الشخصية، إخراج القيد وجواز السفر ساريَي المفعول) مع التنبيه الإلزامي على إبراز أصل الوثيقة.</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
-      <tr><td class="rid">FR-04</td><td class="cell"><b>التصفّح التفصيلي للإجراءات (Drill-down):</b> قائمة من خمس بطاقات قابلة للنقر (إنشاء حساب، استرداد حساب، توثيق حساب، الكتب الحكومية، خدمات أخرى)؛ يفتح النقر صفحة تفصيلية كاملة مخصّصة مع زر «عودة إلى قائمة الإجراءات».</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
-      <tr><td class="rid">FR-05</td><td class="cell"><b>دليل التوثيق المدمج:</b> تضمين الدليل الكامل لتوثيق الحساب الشخصي داخل صفحة إجراء «توثيق حساب»: التحقّق من تحديث التطبيق، مطابقة المعلومات حرفًا بحرف مع نموذج شاشة توضيحي، أمثلة المطابقة الصحيحة/الخاطئة (المسافات، الهمزة، التاء المربوطة، الألف المقصورة)، رفع الصورتين، 12 خطأً شائعًا مؤدّيًا للرفض، قائمة التحقّق قبل الإرسال، ومسار ما بعد الإرسال.</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
-      <tr><td class="rid">FR-06</td><td class="cell"><b>قسم الحسابات والأمان:</b> عرض أنواع الحسابات الأربعة (الشخصي، التجاري بهيكليته الإدارية، الحكومي، المنظمات) بنمط قوائم قابلة للطيّ (Accordion)، إضافةً إلى حالات تجميد الرصيد وبروتوكول التعامل مع سرقة الحساب.</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
+      <tr><td class="rid">FR-04</td><td class="cell"><b>التصفّح التفصيلي للإجراءات (Drill-down):</b>
+ قائمة من خمس بطاقات قابلة للنقر (إنشاء حساب، استرداد حساب، توثيق حساب، 
+الكتب الحكومية، خدمات أخرى)؛ يفتح النقر صفحة تفصيلية كاملة مخصّصة مع زر 
+«عودة إلى قائمة الإجراءات».</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
+      <tr><td class="rid">FR-05</td><td class="cell"><b>دليل التوثيق المدمج:</b>
+ تضمين الدليل الكامل لتوثيق الحساب الشخصي داخل صفحة إجراء «توثيق حساب»: 
+التحقّق من تحديث التطبيق، مطابقة المعلومات حرفًا بحرف مع نموذج شاشة 
+توضيحي، أمثلة المطابقة الصحيحة/الخاطئة (المسافات، الهمزة، التاء 
+المربوطة، الألف المقصورة)، رفع الصورتين، 12 خطأً شائعًا مؤدّيًا للرفض، 
+قائمة التحقّق قبل الإرسال، ومسار ما بعد الإرسال.</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
+      <tr><td class="rid">FR-06</td><td class="cell"><b>قسم الحسابات والأمان:</b>
+ عرض أنواع الحسابات الأربعة (الشخصي، التجاري بهيكليته الإدارية، الحكومي،
+ المنظمات) بنمط قوائم قابلة للطيّ (Accordion)، إضافةً إلى حالات تجميد 
+الرصيد وبروتوكول التعامل مع سرقة الحساب.</td><td><span class="pill core">أساسي</span></td><td><span class="pill done">مُنجَز</span></td></tr>
       <tr><td class="rid">FR-07</td><td class="cell"><b>التنقّل الرئيسي:</b> شريط تبويبات ثابت أعلى الصفحة للتبديل الفوري بين الأقسام الأربعة مع تمييز بصري واضح للقسم النشط.</td><td><span class="pill high">مرتفع</span></td><td><span class="pill done">مُنجَز</span></td></tr>
-    </table>
+    </tbody></table>
   </div>
 </section>
 
@@ -360,26 +390,28 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">7</span><h2>المتطلبات غير الوظيفية</h2><span class="en">Non-Functional Requirements</span></div>
   <div class="ftable">
     <table>
-      <tr><th style="width:64px;">الرمز</th><th style="width:130px;">المجال</th><th>المتطلب</th></tr>
+      <tbody><tr><th style="width:64px;">الرمز</th><th style="width:130px;">المجال</th><th>المتطلب</th></tr>
       <tr><td class="rid">NFR-01</td><td class="cell"><b>الاستقلالية</b></td><td class="cell">ملف HTML واحد يحوي كل الأصول مضمّنة (الخط العربي والشعار بصيغة data-URI)؛ لا يتطلّب إنترنت أو خادمًا أو أي تثبيت.</td></tr>
       <tr><td class="rid">NFR-02</td><td class="cell"><b>اللغة والاتجاه</b></td><td class="cell">واجهة عربية كاملة باتجاه RTL وخط عربي احترافي، مع مصطلحات إنجليزية مساندة حيث يلزم.</td></tr>
       <tr><td class="rid">NFR-03</td><td class="cell"><b>الهوية البصرية</b></td><td class="cell">الالتزام الكامل بألوان شام كاش الرسمية: الأزرق الملكي والتركواز بتدرّجات خطية، وخلفيات فاتحة عالية الوضوح للقراءة المطوّلة.</td></tr>
       <tr><td class="rid">NFR-04</td><td class="cell"><b>التوافق</b></td><td class="cell">يعمل على المتصفحات الحديثة (حاسوب ولوحي وهاتف) بتصميم متجاوب، ويدعم الطباعة الورقية عند الحاجة.</td></tr>
       <tr><td class="rid">NFR-05</td><td class="cell"><b>الأداء</b></td><td class="cell">حجم إجمالي ≈ 0.9 ميغابايت وفتح فوري محليًا؛ تفاعلات خفيفة دون أي مكتبات خارجية.</td></tr>
       <tr><td class="rid">NFR-06</td><td class="cell"><b>السرّية</b></td><td class="cell">وثيقة داخلية مصنّفة «سري للاستخدام التشغيلي»؛ لا يرسل الملف أي بيانات خارجية ولا يتصل بأي خدمة.</td></tr>
-    </table>
+    </tbody></table>
   </div>
 </section>
 
 <!-- ================= 8. SOLUTION ================= -->
 <section class="sec avoid">
   <div class="sec-h"><span class="num">8</span><h2>الحل التقني</h2><span class="en">Technical Approach</span></div>
-  <p class="lead">اختير نموذج <b>«الملف الواحد المستقل»</b> عمدًا ليلائم واقع المراكز: توزيع فوري عبر أي وسيلة (بريد، ذاكرة USB، مشاركة داخلية)، وعمل مضمون دون بنية تحتية. البنية الداخلية:</p>
+  <p class="lead">اختير نموذج <b>«الملف الواحد المستقل»</b> عمدًا ليلائم
+ واقع المراكز: توزيع فوري عبر أي وسيلة (بريد، ذاكرة USB، مشاركة داخلية)،
+ وعمل مضمون دون بنية تحتية. البنية الداخلية:</p>
   <div class="blist">
-    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>HTML + CSS + JavaScript خفيف</b> دون أي مكتبات أو اعتماديات خارجية، ما يلغي مخاطر الأعطال ومتطلبات الصيانة التقنية.</span></div>
-    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>الخط العربي والشعار مضمّنان داخل الملف</b> لضمان مظهر موحّد على كل الأجهزة حتى دون إنترنت.</span></div>
-    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>إدارة حالة بسيطة</b> للتبويبات والتصفّح التفصيلي والقوائم القابلة للطيّ، مع انتقالات بصرية سلسة وتغذية راجعة واضحة للنقر.</span></div>
-    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>إعادة تلوين منهجية لدليل التوثيق</b> من هويته الأصلية إلى هوية شام كاش، مع الإبقاء على الأحمر حصريًا لدلالات الخطأ والرفض حفاظًا على وضوح التحذيرات.</span></div>
+    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t"><b>HTML + CSS + JavaScript خفيف</b> دون أي مكتبات أو اعتماديات خارجية، ما يلغي مخاطر الأعطال ومتطلبات الصيانة التقنية.</span></div>
+    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t"><b>الخط العربي والشعار مضمّنان داخل الملف</b> لضمان مظهر موحّد على كل الأجهزة حتى دون إنترنت.</span></div>
+    <div class="bitem"><span class="dot blue"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t"><b>إدارة حالة بسيطة</b> للتبويبات والتصفّح التفصيلي والقوائم القابلة للطيّ، مع انتقالات بصرية سلسة وتغذية راجعة واضحة للنقر.</span></div>
+    
   </div>
 </section>
 
@@ -388,10 +420,10 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">9</span><h2>التحقّق والجودة</h2><span class="en">Quality Assurance</span></div>
   <p class="lead">خضع الإصدار الحالي لاختبار آلي عبر متصفح فعلي شمل:</p>
   <div class="blist">
-    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">التبديل بين الأقسام الأربعة والتحقّق من ظهور المحتوى الصحيح في كلٍّ منها.</span></div>
-    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">فتح كل صفحة إجراء تفصيلية والعودة منها، والتأكّد من عرض دليل التوثيق كاملًا.</span></div>
-    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t">فتح وإغلاق قوائم أنواع الحسابات القابلة للطيّ.</span></div>
-    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="t"><b>النتيجة: صفر أخطاء برمجية</b> في سجلّ المتصفح عبر جميع السيناريوهات، مع لقطات شاشة موثّقة لكل قسم.</span></div>
+    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t">التبديل بين الأقسام الأربعة والتحقّق من ظهور المحتوى الصحيح في كلٍّ منها.</span></div>
+    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t">فتح كل صفحة إجراء تفصيلية والعودة منها.</span></div>
+    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t">فتح وإغلاق قوائم أنواع الحسابات القابلة للطيّ.</span></div>
+    <div class="bitem"><span class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="t"><b>النتيجة: صفر أخطاء برمجية</b> في سجلّ المتصفح عبر جميع السيناريوهات، مع لقطات شاشة موثّقة لكل قسم.</span></div>
   </div>
 </section>
 
@@ -400,12 +432,12 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="sec-h"><span class="num">10</span><h2>المخاطر وخطة التخفيف</h2><span class="en">Risks &amp; Mitigations</span></div>
   <div class="ftable">
     <table>
-      <tr><th style="width:30%;">الخطر</th><th style="width:20%;">الأثر</th><th>التخفيف المقترح</th></tr>
+      <tbody><tr><th style="width:30%;">الخطر</th><th style="width:20%;">الأثر</th><th>التخفيف المقترح</th></tr>
       <tr><td class="cell"><b>تقادم المحتوى</b> عند تغيّر الإجراءات أو إصدار التطبيق</td><td class="cell">معلومات مضلّلة للموظف</td><td class="cell">اعتماد مالك محتوى واحد، ورقم إصدار ظاهر على الغلاف، ومراجعة دورية (شهرية أو عند كل تغيير إجرائي).</td></tr>
       <tr><td class="cell"><b>تداول نسخ قديمة</b> بعد صدور تحديث</td><td class="cell">تفاوت بين المراكز</td><td class="cell">قناة توزيع واحدة معتمدة، وإشعار بسحب النسخ السابقة عند كل إصدار.</td></tr>
       <tr><td class="cell"><b>تسرّب الوثيقة</b> خارج الشركة</td><td class="cell">كشف إجراءات داخلية</td><td class="cell">وسم «داخلي · سري» الظاهر، وتوزيع محصور بقنوات الشركة، وتذكير الموظفين بسياسة السرّية.</td></tr>
       <tr><td class="cell"><b>غياب تتبّع الاطّلاع</b> (من قرأ الدليل؟)</td><td class="cell">صعوبة قياس الالتزام</td><td class="cell">حل مرحلي: إقرار قراءة موقّع من الموظف؛ والحل الجذري ضمن خارطة الطريق (نسخة ويب داخلية بتتبّع).</td></tr>
-    </table>
+    </tbody></table>
   </div>
 </section>
 
@@ -415,7 +447,9 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
   <div class="road">
     <div class="rstep">
       <div class="rv">V2.1</div>
-      <div class="rb"><h4>استكمال الأدلة التفصيلية</h4><p>رفع باقي الإجراءات (إنشاء، استرداد، الكتب الحكومية) إلى مستوى التفصيل نفسه الذي بلغه دليل التوثيق، بالصور والأمثلة والحالات الشاذة.</p></div>
+      <div class="rb"><h4>استكمال الأدلة التفصيلية</h4><p>رفع باقي 
+الإجراءات (إنشاء، استرداد، الكتب الحكومية) إلى مستوى التفصيل نفسه الذي 
+بلغه دليل التوثيق، بالصور والأمثلة والحالات الشاذة.</p></div>
     </div>
     <div class="rstep">
       <div class="rv">V2.2</div>
@@ -441,8 +475,9 @@ h3.mini{ margin:15px 0 9px; font-size:13.5px; font-weight:800; color:var(--blue-
 
 <div class="doc-foot">
   <span>شام كاش · ShamCash — وثيقة متطلبات المنتج · دليل موظف خدمة العملاء المصغّر V2</span>
-  <span>داخلي · سرّي — 4 تموز 2026</span>
+  <span>Powered by Eng.OmarShamma</span><span>داخلي · سرّي — 4 تموز 2026</span>
 </div>
 
-</body>
-</html>
+
+
+</body></html>
