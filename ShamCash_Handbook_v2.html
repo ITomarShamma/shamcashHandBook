@@ -184,6 +184,21 @@ main.wrap{ padding:38px 32px 70px; }
 }
 
 /* ===================================================================== */
+/* ============ ORG CHART ============ */
+.org{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px 22px 24px; box-shadow:0 10px 26px rgba(15,23,42,.06); margin-bottom:30px; overflow-x:auto; }
+.org-top{ display:flex; justify-content:center; }
+.org-box{ text-align:center; font-weight:800; border-radius:12px; padding:12px 22px; font-size:15px; }
+.org-box.root{ background:linear-gradient(95deg,#1e40af,#1d4ed8); color:#fff; box-shadow:0 8px 20px rgba(29,78,216,.3); font-size:16px; }
+.org-branches{ display:flex; gap:34px; justify-content:center; align-items:flex-start; margin-top:30px; flex-wrap:wrap; }
+.org-branch{ display:flex; flex-direction:column; align-items:center; position:relative; }
+.org-branch::before{ content:""; position:absolute; top:-30px; right:calc(50% - 1px); width:2px; height:30px; background:#c7d7fe; }
+.org-box.mid{ background:linear-gradient(95deg,#1d4ed8,#14b8a6); color:#fff; font-size:14.5px; }
+.org-kids{ display:flex; gap:11px; margin-top:26px; flex-wrap:wrap; justify-content:center; }
+.org-kid{ position:relative; background:#f8fafc; border:1px solid #e2e8f0; color:#334155; font-weight:700; font-size:13px; border-radius:10px; padding:9px 13px; }
+.org-kid::before{ content:""; position:absolute; top:-26px; right:calc(50% - 1px); width:2px; height:26px; background:#c7d7fe; }
+.lvl-chip{ display:inline-block; font-size:11.5px; font-weight:800; padding:3px 11px; border-radius:999px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); color:#fff; }
+
+/* ===================================================================== */
 /* ============ VERIFICATION GUIDE (scoped under .vguide) ============== */
 /* ===================================================================== */
 .vguide{
@@ -475,7 +490,7 @@ main.wrap{ padding:38px 32px 70px; }
         <span>شام كاش · ShamCash · مرجع داخلي تفاعلي</span>
       </div>
       <div style="flex:1;"></div>
-      <span class="ver-pill">V2 · 2026</span>
+      <span class="ver-pill">V2.1 · 2026</span>
     </div>
   </header>
 
@@ -568,48 +583,132 @@ main.wrap{ padding:38px 32px 70px; }
     <section class="tab-panel" data-panel="1">
       <div class="sec-head">
         <h2>أدوار الموظفين والصلاحيات</h2>
-        <p>ثلاثة أدوار محدّدة، يتدرّج كل منها في مستوى الصلاحية والمسؤولية.</p>
+        <p>الهيكل التنظيمي للمركز، سلّم التصعيد بثلاثة مستويات، وقنوات التواصل المعتمدة.</p>
       </div>
 
-      <div style="display:flex; flex-direction:column; gap:20px;">
-
-        <!-- Supervisor -->
-        <div style="background:#fff; border:1px solid #c7d7fe; border-radius:18px; overflow:hidden; box-shadow:0 12px 30px rgba(29,78,216,.1);">
-          <div style="background:linear-gradient(95deg,#1e40af,#1d4ed8,#14b8a6); padding:22px 26px; display:flex; align-items:center; gap:15px;">
-            <div style="width:46px; height:46px; border-radius:12px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-            </div>
-            <div>
-              <span style="display:block; font-size:12px; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,.85);">المستوى الأعلى · صلاحيات استثنائية</span>
-              <span style="display:block; font-weight:800; font-size:22px; color:#fff;">المشرف الفيزيائي</span>
+      <!-- Org chart -->
+      <h3 class="sub-h">الهيكل التنظيمي للمركز</h3>
+      <div class="org">
+        <div class="org-top"><div class="org-box root">مدير المركز</div></div>
+        <div class="org-branches">
+          <div class="org-branch">
+            <div class="org-box mid">المشرف</div>
+            <div class="org-kids">
+              <div class="org-kid">موظف خدمة عملاء</div>
+              <div class="org-kid">موظف شكاوى</div>
+              <div class="org-kid">موظف استقبال</div>
             </div>
           </div>
-          <div style="padding:22px 26px;">
-            <p style="margin:0 0 16px; font-size:15.5px; font-weight:600; color:#334155;">يمتلك صلاحيات استثنائية تشمل:</p>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:13px;">
-              <div style="display:flex; align-items:flex-start; gap:11px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;"><span style="flex-shrink:0; color:#14b8a6; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:15px; color:#334155; line-height:1.55;">التعامل مع الحالات الاستثنائية (الوكالات الرسمية والكتب الحكومية عند نقص معلومات الحساب لدى العميل)</span></div>
-              <div style="display:flex; align-items:flex-start; gap:11px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;"><span style="flex-shrink:0; color:#14b8a6; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:15px; color:#334155; line-height:1.55;">تحرير الرقم الوطني</span></div>
-              <div style="display:flex; align-items:flex-start; gap:11px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;"><span style="flex-shrink:0; color:#14b8a6; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:15px; color:#334155; line-height:1.55;">فك حظر تجاوز محاولات تسجيل الدخول وفك حظر التحويل لمدة 24 ساعة</span></div>
-              <div style="display:flex; align-items:flex-start; gap:11px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px;"><span style="flex-shrink:0; color:#14b8a6; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:15px; color:#334155; line-height:1.55;">نظام تقارير الموظفين لمتابعتهم والاطلاع على أدائهم بشكل مستمر</span></div>
+          <div class="org-branch">
+            <div class="org-box mid">شؤون مالية وإدارية</div>
+            <div class="org-kids">
+              <div class="org-kid">موظف بوفيه</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escalation levels -->
+      <h3 class="sub-h">مستويات حل المشاكل · سلّم التصعيد</h3>
+      <div style="display:flex; flex-direction:column; gap:20px; margin-bottom:30px;">
+
+        <!-- Level 1 -->
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; box-shadow:0 10px 26px rgba(15,23,42,0.06);">
+          <div style="background:linear-gradient(95deg,#1d4ed8,#2563eb); padding:18px 24px; display:flex; align-items:center; gap:14px;">
+            <span class="lvl-chip">المستوى 1</span>
+            <span style="font-weight:800; font-size:20px; color:#ffffff;">موظف خدمة العملاء</span>
+          </div>
+          <div style="padding:20px 24px;">
+            <p style="margin:0 0 13px; font-size:15px; font-weight:600; color:#334155;">مهامه — مشاكل المستوى الأول:</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:11px; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">إنشاء حساب جديد</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">استرداد حساب</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">توثيق الحساب الشخصي</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">الإجابة على استفسارات العميل (خدمات أخرى)</span></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:14px 16px;">
+              <span style="flex-shrink:0; color:#c2410c; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+              <div style="font-size:14px; color:#7c2d12; line-height:1.75;"><b>شرطا الوصول إلى حساب العميل (إلزامي):</b> ① إبراز وثيقة من الوثائق المقبولة في المركز · ② أدنى معلومة من بيانات الحساب — في حالتي التعديل أو الاستعادة.</div>
             </div>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px;">
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; box-shadow:0 10px 26px rgba(15,23,42,.06);">
-            <div style="display:flex; align-items:center; gap:13px; margin-bottom:15px;">
-              <div style="width:42px; height:42px; border-radius:11px; background:#eff4ff; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
-              <div><span style="display:block; font-weight:800; font-size:18px; color:#0f172a;">موظفو شكاوي الرصيد</span><span style="font-size:12.5px; color:#94a3b8;">Balance Complaints</span></div>
-            </div>
-            <p style="margin:0; font-size:15px; color:#475569; line-height:1.75;">صلة الوصل بين مراكز خدمة العملاء والجهات القانونية ضمن الشركة، لحل مشاكل شكاوي الرصيد وأرشفتها.</p>
+        <!-- Level 2 -->
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; box-shadow:0 10px 26px rgba(15,23,42,0.06);">
+          <div style="background:linear-gradient(95deg,#0d9488,#14b8a6); padding:18px 24px; display:flex; align-items:center; gap:14px;">
+            <span class="lvl-chip">المستوى 2</span>
+            <span style="font-weight:800; font-size:20px; color:#ffffff;">المشرف</span>
           </div>
-          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; box-shadow:0 10px 26px rgba(15,23,42,.06);">
-            <div style="display:flex; align-items:center; gap:13px; margin-bottom:15px;">
-              <div style="width:42px; height:42px; border-radius:11px; background:#effbf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
-              <div><span style="display:block; font-weight:800; font-size:18px; color:#0f172a;">موظفو باقي البطاقات</span><span style="font-size:12.5px; color:#94a3b8;">General Cards</span></div>
+          <div style="padding:20px 24px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+              <div>
+                <p style="margin:0 0 10px; font-size:14.5px; font-weight:700; color:#0f172a;">المهام</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#0d9488; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;">دعم موظفي خدمة العملاء</span></div>
+                  <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#0d9488; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;">حل مشاكل المستوى الثاني، مثل: <b>عدم وجود وثيقة إثبات شخصية</b>، أو <b>بيانات وهمية</b>، أو <b>تلاعب في البيانات</b></span></div>
+                </div>
+              </div>
+              <div>
+                <p style="margin:0 0 10px; font-size:14.5px; font-weight:700; color:#0f172a;">صلاحيات استثنائية</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#0d9488; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;">التعامل مع الوكالات الرسمية والكتب الحكومية عند نقص معلومات الحساب لدى العميل</span></div>
+                  <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#0d9488; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;">تحرير الرقم الوطني</span></div>
+                  <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#0d9488; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;">فك حظر تجاوز محاولات تسجيل الدخول، وفك حظر التحويل لمدة 24 ساعة</span></div>
+                </div>
+              </div>
             </div>
-            <p style="margin:0; font-size:15px; color:#475569; line-height:1.75;">مسؤولون عن استقبال ومعالجة طلبات باقي أنواع البطاقات للعملاء (إنشاء، توثيق، استرداد، إلخ).</p>
           </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div style="background:#ffffff; border:1px solid #c7d7fe; border-radius:18px; overflow:hidden; box-shadow:0 12px 30px rgba(29,78,216,0.1);">
+          <div style="background:linear-gradient(95deg,#1e40af,#1d4ed8,#14b8a6); padding:18px 24px; display:flex; align-items:center; gap:14px;">
+            <span class="lvl-chip">المستوى 3</span>
+            <span style="font-weight:800; font-size:20px; color:#ffffff;">مدير المركز</span>
+          </div>
+          <div style="padding:20px 24px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:11px; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#1d4ed8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">حل المشاكل من المستوى الثالث</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#1d4ed8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">إعداد تقارير عمل المركز</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#1d4ed8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">تقييم الموظفين</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#1d4ed8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">إعداد الموازنة</span></div>
+              <div style="display:flex; align-items:center; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:12px 14px;"><span style="color:#1d4ed8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span style="font-size:14.5px; color:#334155; font-weight:600;">المشتريات</span></div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start; background:#eff6ff; border:1px solid #c7d7fe; border-radius:12px; padding:14px 16px;">
+              <span style="flex-shrink:0; color:#1d4ed8; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+              <div style="font-size:14px; color:#1e3a8a; line-height:1.75;"><b>التواصل الخارجي:</b> مدير المركز هو المخوّل الوحيد بالتواصل الخارجي — ويكون مع <b>مدير خدمة الزبائن فقط</b>.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Complaints employee + communication channels -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px;">
+
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; box-shadow:0 10px 26px rgba(15,23,42,0.06);">
+          <div style="display:flex; align-items:center; gap:13px; margin-bottom:16px;">
+            <div style="width:42px; height:42px; border-radius:11px; background:#eff4ff; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+            <div><span style="display:block; font-weight:800; font-size:18px; color:#0f172a;">موظف شكاوي الرصيد</span><span style="font-size:12.5px; color:#94a3b8;">Balance Complaints</span></div>
+          </div>
+          <p style="margin:0 0 7px; font-size:14px; font-weight:800; color:#1d4ed8;">الشكاوى الفنية</p>
+          <p style="margin:0 0 14px; font-size:14.5px; color:#475569; line-height:1.8;">تعبئة نموذج شكوى من العميل، ثم إرسال الشكوى إلى <b>مكتب المتابعة</b> أو إلى <b>القضاء</b> — وبعدها يتابع العميل مباشرةً مع المكتب أو القضاء بحسب الشكوى.</p>
+          <p style="margin:0 0 7px; font-size:14px; font-weight:800; color:#0d9488;">الشكاوى الإدارية</p>
+          <p style="margin:0; font-size:14.5px; color:#475569; line-height:1.8;">استقبال الشكوى الإدارية، ومن ثم تحويلها إلى <b>مدير المركز</b>.</p>
+        </div>
+
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; padding:24px; box-shadow:0 10px 26px rgba(15,23,42,0.06);">
+          <div style="display:flex; align-items:center; gap:13px; margin-bottom:16px;">
+            <div style="width:42px; height:42px; border-radius:11px; background:#effbf8; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+            <div><span style="display:block; font-weight:800; font-size:18px; color:#0f172a;">قنوات التواصل</span><span style="font-size:12.5px; color:#94a3b8;">Communication Channels</span></div>
+          </div>
+          <p style="margin:0 0 7px; font-size:14px; font-weight:800; color:#1d4ed8;">التواصل الداخلي</p>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#1d4ed8; font-size:15px; line-height:1.5;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;"><b>فنيًا:</b> موظفو خدمة العملاء والشكاوى مسؤولون أمام <b>المشرف</b>.</span></div>
+            <div style="display:flex; gap:9px; align-items:flex-start;"><span style="color:#1d4ed8; font-size:15px; line-height:1.7;">•</span><span style="font-size:14.5px; color:#475569; line-height:1.7;"><b>إداريًا:</b> جميع الموظفين مسؤولون أمام <b>مدير المركز</b>.</span></div>
+          </div>
+          <p style="margin:0 0 7px; font-size:14px; font-weight:800; color:#0d9488;">التواصل الخارجي</p>
+          <p style="margin:0; font-size:14.5px; color:#475569; line-height:1.8;">مدير المركز هو المخوّل الوحيد بالتواصل الخارجي — مع <b>مدير خدمة الزبائن فقط</b>.</p>
         </div>
 
       </div>
@@ -628,12 +727,20 @@ main.wrap{ padding:38px 32px 70px; }
         <h3 style="margin:0 0 6px; font-weight:800; font-size:19px; color:#0f172a;">الوثائق المقبولة في المركز</h3>
         <div class="pill-warn" style="margin-bottom:18px;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          يجب إبراز أصل الوثيقة
+          تُقبل الوثيقة الأساسية الأصلية فقط — لا صورة ورقية عنها ولا صورة عبر الجوال
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:13px;">
-          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M15 8h2M15 12h2M7 16h10"></path></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">الهوية الشخصية</span></div>
-          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">إخراج قيد <span style="color:#94a3b8; font-size:12.5px; font-weight:500;">(ساري المفعول)</span></span></div>
-          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">جواز سفر <span style="color:#94a3b8; font-size:12.5px; font-weight:500;">(ساري المفعول)</span></span></div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:13px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M15 8h2M15 12h2M7 16h10"></path></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">الهوية الشخصية <span style="display:block; color:#94a3b8; font-size:12px; font-weight:500;">الهوية السورية النظامية فقط</span></span></div>
+          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">إخراج قيد <span style="display:block; color:#94a3b8; font-size:12px; font-weight:500;">ساري المفعول (للإنشاء)</span></span></div>
+          <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:15px 16px;"><span style="color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><span style="font-size:15px; font-weight:600; color:#334155;">جواز سفر <span style="display:block; color:#94a3b8; font-size:12px; font-weight:500;">ساري المفعول</span></span></div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:14px 16px; margin-bottom:12px;">
+          <span style="flex-shrink:0; color:#d97706; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
+          <div style="font-size:14px; color:#78350f; line-height:1.75;">هويات <b>«حكومة الإنقاذ»</b> وباقي الهويات غير المعتمدة: يُطلب بدلاً منها <b>إخراج قيد</b> — ويُطلب إخراج قيد كذلك من <b>غير السوريين</b>.</div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start; background:#eff6ff; border:1px solid #c7d7fe; border-radius:12px; padding:14px 16px;">
+          <span style="flex-shrink:0; color:#1d4ed8; margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+          <div style="font-size:14px; color:#1e3a8a; line-height:1.75;"><b>شرطا الوصول إلى حساب العميل (إلزامي):</b> ① وثيقة من الوثائق المقبولة أعلاه · ② أدنى معلومة من بيانات الحساب — في حالتي التعديل أو الاستعادة. <span style="color:#64748b;">(لتعديل البيانات يُقبل إخراج القيد المنتهي حديثًا — التفاصيل ضمن إجراء «تعديل بيانات».)</span></div>
         </div>
       </div>
       </div><!-- /#proc-top -->
@@ -647,7 +754,7 @@ main.wrap{ padding:38px 32px 70px; }
             <span class="pc-num" style="background:linear-gradient(95deg,#1d4ed8,#2563eb);">1</span>
             <span class="pc-body">
               <h4>إنشاء حساب جديد</h4>
-              <p>البحث عن رقم الهاتف والرقم الوطني في النظام أولاً: إذا وُجد حساب سابق ننتقل لإجراءات الاسترجاع، وإذا لم يوجد نُكمل الإنشاء.</p>
+              <p>البحث عن رقم الهاتف والرقم الوطني في النظام أولاً، مع متطلبات الفتح الثلاثة: إثبات شخصية أصلي، رقم هاتف على جوال الزبون، وإيميل.</p>
             </span>
             <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
           </button>
@@ -655,8 +762,8 @@ main.wrap{ padding:38px 32px 70px; }
           <button class="proc-card" data-proc="recover">
             <span class="pc-num" style="background:linear-gradient(95deg,#0d9488,#14b8a6);">2</span>
             <span class="pc-body">
-              <h4>استرداد حساب</h4>
-              <p>التأكد من تطابق معلومات الحساب مع الوثيقة الشخصية ورقم الهاتف قبل إتمام الاسترجاع.</p>
+              <h4>استرداد حساب <span style="font-size:12.5px; font-weight:700; color:#0d9488; background:#effbf8; border:1px solid #99f0e2; padding:3px 9px; border-radius:999px; margin-right:6px;">6 حالات معتمدة</span></h4>
+              <p>عندما يفقد الزبون اسم المستخدم أو كلمة السر أو كليهما — ست حالات معالجة معتمدة بحسب ما يتوافر لديه من وثائق ومعلومات.</p>
             </span>
             <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
           </button>
@@ -670,8 +777,17 @@ main.wrap{ padding:38px 32px 70px; }
             <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
           </button>
 
+          <button class="proc-card" data-proc="edit">
+            <span class="pc-num" style="background:linear-gradient(95deg,#2563eb,#0d9488);">4</span>
+            <span class="pc-body">
+              <h4>تعديل بيانات <span style="font-size:12.5px; font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #c7d7fe; padding:3px 9px; border-radius:999px; margin-right:6px;">يشمل التوثيق</span></h4>
+              <p>وثائق التعديل المقبولة (يُقبل إخراج القيد المنتهي حديثًا)، وقاعدة إدخال كلمة المرور — ويندرج توثيق الحساب تحت هذا الإجراء.</p>
+            </span>
+            <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
+          </button>
+
           <button class="proc-card" data-proc="gov">
-            <span class="pc-num" style="background:linear-gradient(95deg,#1d4ed8,#0d9488);">4</span>
+            <span class="pc-num" style="background:linear-gradient(95deg,#1d4ed8,#0d9488);">5</span>
             <span class="pc-body">
               <h4>الكتب الحكومية</h4>
               <p>تتضمّن ثبوتية ملكية، وتوثيق حساب لغايات الرواتب، بموجب كتاب رسمي معتمد.</p>
@@ -679,8 +795,17 @@ main.wrap{ padding:38px 32px 70px; }
             <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
           </button>
 
+          <button class="proc-card" data-proc="special">
+            <span class="pc-num" style="background:linear-gradient(95deg,#1e40af,#2563eb);">6</span>
+            <span class="pc-body">
+              <h4>عمليات خاصة <span style="font-size:12.5px; font-weight:700; color:#1d4ed8; background:#eff6ff; border:1px solid #c7d7fe; padding:3px 9px; border-radius:999px; margin-right:6px;">14 عملية</span></h4>
+              <p>الوكالات القانونية وحصر الإرث، فك الحظر، زبائن VIP، ربط API، الحسابات المعطلة، وغيرها من العمليات غير الاعتيادية.</p>
+            </span>
+            <span class="pc-go">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></span>
+          </button>
+
           <button class="proc-card" data-proc="other">
-            <span class="pc-num" style="background:linear-gradient(95deg,#2563eb,#14b8a6);">5</span>
+            <span class="pc-num" style="background:linear-gradient(95deg,#2563eb,#14b8a6);">7</span>
             <span class="pc-body">
               <h4>خدمات أخرى</h4>
               <p>تحديث التطبيق، الأسئلة الشائعة عن التطبيق أو خدمات شام كاش، وغيرها من الاستفسارات العامة.</p>
@@ -704,34 +829,44 @@ main.wrap{ padding:38px 32px 70px; }
             <section class="hero avoid">
               <span class="hero-eyebrow"><svg class="hex-mark" viewBox="0 0 24 26" fill="none"><path d="M12 1l9.5 5.5v13L12 25 2.5 19.5v-13z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg> إجراء تشغيلي</span>
               <h1>إنشاء حساب جديد</h1>
-              <p class="sub">نقطة البداية لأي عميل جديد: التحقق من عدم وجود حساب سابق قبل المتابعة في إنشاء الحساب.</p>
+              <p class="sub">نقطة البداية لأي عميل جديد: التحقق من عدم وجود حساب سابق، ثم استيفاء متطلبات الفتح الثلاثة.</p>
             </section>
-            <div class="block avoid">
-              <div class="note info">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="1.7"/><path d="M16.5 16.5L21 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-                <div><h4>القاعدة الأساسية</h4><p>قبل أي إنشاء، ابحث في النظام عن <b>رقم الهاتف</b> و<b>الرقم الوطني</b>. وجود أيّ منهما يعني أن للعميل حساباً سابقاً.</p></div>
-              </div>
-            </div>
             <div class="block step avoid">
               <div class="hex">1</div>
               <div class="body step-head">
                 <span class="kicker">الخطوة الأولى</span>
                 <h2>البحث في النظام</h2>
-                <p class="lead">ابحث عن رقم الهاتف والرقم الوطني. <b>إذا وُجد حساب سابق</b> ننتقل مباشرةً إلى إجراء «استرداد حساب». <b>وإذا لم يوجد</b> نُكمل إجراءات الإنشاء.</p>
+                <p class="lead">ابحث عن <b>رقم الهاتف</b> و<b>الرقم الوطني</b>. إذا وُجد حساب سابق ننتقل مباشرةً إلى إجراء «استرداد حساب»، وإذا لم يوجد نُكمل الإنشاء — لا تُنشئ حسابًا جديدًا لرقم يملك حسابًا سابقًا.</p>
               </div>
             </div>
             <div class="block step avoid">
               <div class="hex soft">2</div>
               <div class="body step-head">
                 <span class="kicker">الخطوة الثانية</span>
-                <h2>استكمال بيانات العميل</h2>
-                <p class="lead">أدخل بيانات العميل الأساسية (الاسم الكامل، الرقم الوطني، رقم الهاتف) مطابِقةً للوثيقة الشخصية، ثم أنشئ الحساب وسلّم العميل بيانات الدخول.</p>
+                <h2>متطلبات فتح الحساب الثلاثة</h2>
+              </div>
+            </div>
+            <div class="photos avoid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">أ</div><div><div class="pk">المتطلب الأول</div><h4>إثبات شخصية</h4></div></div>
+                <div class="ph-body"><p>تُقبل <b>الوثيقة الأساسية الأصلية فقط</b> — ليست صورة ورقية عنها وليست صورة جوال: إخراج قيد ساري المفعول، أو الهوية السورية النظامية، أو جواز سفر. <b>هويات حكومة الإنقاذ غير معتمدة</b> — يُطلب بدلاً منها إخراج قيد، وكذلك يُطلب إخراج قيد من غير السوريين.</p></div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">ب</div><div><div class="pk">المتطلب الثاني</div><h4>رقم هاتف</h4></div></div>
+                <div class="ph-body"><p>يجب أن يكون رقم الهاتف <b>موجودًا على جوال الزبون</b> نفسه أثناء الإجراء.</p></div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">ج</div><div><div class="pk">المتطلب الثالث</div><h4>إيميل</h4></div></div>
+                <div class="ph-body"><p>يلزم من أجل تسجيل الدخول، وبالتالي يُعدّ <b>«اسم مستخدم» عمليًا</b>.</p></div>
               </div>
             </div>
             <div class="block avoid">
-              <div class="note warn">
-                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 16.5v.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-                <div><h4>تنبيه</h4><p>لا تُنشئ حساباً جديداً لرقم يملك حساباً سابقاً — حوِّل الحالة فوراً إلى إجراء «استرداد الحساب» لتفادي تكرار الحسابات.</p></div>
+              <div class="note info">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.7"/><path d="M12 8v4M12 15.5v.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div>
+                  <h4>ملاحظة عامة حول الإيميل</h4>
+                  <p>قد تجد اسم إيميل غير صحيح في سجلات الزبائن، لكنه <b>مقبول</b> — فلا يوجد فحص لصحة الإيميل ولا رسالة تأكيد تُرسل إليه للتأكد من ملكيته. حتى لو عرف الآخرون اسم المستخدم (أو كلمة السر أيضًا) تبقى المشكلة محدودة التأثير، لأن تسجيل دخولٍ جديد على جوال آخر <b>لا يتم إلا بعد تسجيل خروج على الجوال الأساسي</b>، ويستوجب إدخال <b>رمز OTP</b>.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -741,42 +876,123 @@ main.wrap{ padding:38px 32px 70px; }
         <div class="proc-detail" data-detail="recover">
           <div class="detail-bar">
             <button class="back-btn js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg> عودة إلى قائمة الإجراءات</button>
-            <span class="detail-tag">إجراء 2 · استرداد حساب</span>
+            <span class="detail-tag">إجراء 2 · استرداد حساب · 6 حالات معتمدة</span>
           </div>
           <div class="vguide">
             <section class="hero avoid">
               <span class="hero-eyebrow"><svg class="hex-mark" viewBox="0 0 24 26" fill="none"><path d="M12 1l9.5 5.5v13L12 25 2.5 19.5v-13z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg> إجراء تشغيلي</span>
-              <h1>استرداد حساب</h1>
-              <p class="sub">إعادة وصول العميل إلى حسابه بعد فقدان الرقم أو حرقه، بعد التأكّد التامّ من الهوية.</p>
+              <h1>استرداد حساب — الحالات الست</h1>
+              <p class="sub">يُطلب الاسترداد عندما لا يملك الزبون اسم المستخدم/البريد، أو كلمة السر، أو لا يحمل أيًا منهما. عالج الطلب وفق الحالة المطابقة لوضع الزبون.</p>
             </section>
             <div class="block avoid">
               <div class="note info">
                 <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="1.7"/><path d="M16.5 16.5L21 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-                <div><h4>الشرط الأساسي</h4><p>لا يتمّ الاسترداد إلا بعد <b>تطابق معلومات الحساب</b> مع الوثيقة الشخصية ورقم الهاتف تطابقاً كاملاً.</p></div>
+                <div>
+                  <h4>مبدأ الأسئلة التحقّقية</h4>
+                  <p>مرجع التحقق دائمًا هو <b>سجل الحساب</b> و<b>كشف العمليات</b> لدى الموظف. أمثلة الأسئلة: آخر عملية سحب · مقدار الراتب المحوّل على الحساب · قيمة عملية تحويل. يتحقّق التأكد إذا كانت إجابات العميل مطابقة للبيانات في السجل والكشف.</p>
+                </div>
               </div>
             </div>
+
+            <div class="photos avoid">
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">1</div><div><div class="pk">الحالة الأولى</div><h4>المعطيات مكتملة</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> الزبون لديه إثبات شخصية، ورقم الهاتف موجود على جهازه، وأدنى معلومة عن الحساب موثّقة في سجل الحساب أو كشف العمليات (قيمة عملية تحويل مثلاً، أو إحدى بيانات الحساب — عدا رقم الهاتف).</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> تتم استعادة الحساب <b>مباشرةً</b> بمجرد توافر المعطيات جميعها.</p>
+                </div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">2</div><div><div class="pk">الحالة الثانية</div><h4>وثيقة إثبات فقط</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> الزبون يحمل وثيقة إثبات شخصية فقط — ويجب أن تكون بيانات الحساب مطابقة للوثيقة.</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> يطرح الموظف عدة أسئلة تحقّقية (آخر عملية سحب، مقدار الراتب المحوّل) ويتحقق من إجاباتها عبر سجل الحساب أو كشف العمليات — بعد التأكد تتم الاستعادة.</p>
+                </div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">3</div><div><div class="pk">الحالة الثالثة</div><h4>إخراج قيد دون هوية</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> لا توجد هوية شخصية، إنما إخراج قيد — كحالة <b>المهاجر</b> وحالة <b>القاصر</b>.</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> المعالجة <b>حصرًا</b> عن طريق كشف العمليات وسجل الحساب، ثم تتم استعادة الحساب.</p>
+                </div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">4</div><div><div class="pk">الحالة الرابعة</div><h4>بيانات وهمية</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> بيانات الحساب وهمية — فلا يوجد مستند يمكن التأكد من صحة البيانات عبره.</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> لا بدّ أن يحمل الزبون <b>إثبات شخصية معتمدًا</b> لتعديل بيانات الحساب، والتعديل <b>إلزامي</b> بمجرد التأكد أن الزبون هو مالك الحساب (بأسئلة تحقّقية عبر الكشف أو السجل). <b>تُعدَّل البيانات أولاً، ومن ثم يُستعاد الحساب.</b></p>
+                </div>
+              </div>
+              <div class="photo">
+                <div class="ph-top"><div class="pnum">5</div><div><div class="pk">الحالة الخامسة</div><h4>وكيل دون وكالة رسمية</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> وثيقة إثبات شخصية لمالك الحساب، ووكيل دون وكالة رسمية، ووثيقة إثبات شخصية للوكيل.</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> يتواصل الموظف مع الموكِّل (مالك الحساب) على <b>الرقم الموجود في سجل الحساب</b>، ويأخذ <b>تفويضًا شفهيًا</b> منه بعد التأكد أن صاحب الحساب يتعذّر عليه الحضور — ثم تتم الاستعادة.</p>
+                </div>
+              </div>
+              <div class="photo" style="border-color:#fde68a;">
+                <div class="ph-top" style="background:#fffbeb; border-color:#fde68a;"><div class="pnum" style="background:linear-gradient(135deg,#d97706,#b45309);">6</div><div><div class="pk" style="color:#b45309;">الحالة السادسة</div><h4>حسابان على وثيقة واحدة</h4></div></div>
+                <div class="ph-body">
+                  <p><b>المعطيات:</b> وثيقة إثبات شخصية يرتبط بها حساب آخر — أي فُتح حسابا شام كاش اثنان على الوثيقة نفسها.</p>
+                  <p style="margin-top:8px;"><b>الإجراء:</b> التأكد بأسئلة تحقّقية مرجعها كشف العمليات وسجل الحساب، ثم يُمنح الزبون صلاحية دخول لمدة <b>48 ساعة فقط</b> ليقوم بتصفير الحساب وسحب كشف عملياته — <b>وبعد انتهاء المدة يُجمَّد الحساب آليًا</b>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAIL: EDIT DATA -->
+        <div class="proc-detail" data-detail="edit">
+          <div class="detail-bar">
+            <button class="back-btn js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg> عودة إلى قائمة الإجراءات</button>
+            <span class="detail-tag">إجراء 4 · تعديل بيانات</span>
+          </div>
+          <div class="vguide">
+            <section class="hero avoid">
+              <span class="hero-eyebrow"><svg class="hex-mark" viewBox="0 0 24 26" fill="none"><path d="M12 1l9.5 5.5v13L12 25 2.5 19.5v-13z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg> إجراء تشغيلي</span>
+              <h1>تعديل بيانات</h1>
+              <p class="sub">تحديث بيانات حساب الزبون استنادًا إلى وثيقة إثبات معتمدة — ويندرج توثيق الحساب تحت هذا الإجراء.</p>
+            </section>
             <div class="block step avoid">
               <div class="hex">1</div>
               <div class="body step-head">
-                <span class="kicker">الخطوة الأولى</span>
-                <h2>مطابقة الهوية</h2>
-                <p class="lead">قارن بيانات الحساب القديم (الاسم، الرقم الوطني، رقم الهاتف) مع الوثيقة الشخصية الأصلية للعميل. أيّ عدم تطابق يوقف الإجراء.</p>
+                <span class="kicker">أولاً</span>
+                <h2>إثبات الشخصية المقبول للتعديل</h2>
+              </div>
+            </div>
+            <div class="block avoid" style="margin-top:12px;">
+              <div class="note tip">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <h4>إخراج القيد — يُقبل حتى المنتهي حديثًا</h4>
+                  <p>يُقبل إخراج القيد <b>سواء كان ساري المفعول أو منتهي المدة من فترة قريبة</b> — لأن الحساب سُجّل في الأساس عليه؛ ولو كان الزبون قد غيّر بياناته لدى النفوس فهو قطعًا سيحمل إخراج القيد الجديد ببياناته المعدّلة.</p>
+                </div>
+              </div>
+            </div>
+            <div class="block avoid">
+              <div class="note info">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#fff" stroke-width="1.6"/><circle cx="9" cy="10" r="2" stroke="#fff" stroke-width="1.4"/><path d="M15 8h2M15 12h2M7 16h10" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+                <div>
+                  <h4>وثائق أخرى مقبولة</h4>
+                  <p>يمكن استخدام <b>هوية حكومة الإنقاذ</b> إذا كان الحساب <b>مسجّلًا عليها في الأساس</b> · ويُقبل <b>جواز السفر</b>.</p>
+                </div>
               </div>
             </div>
             <div class="block step avoid">
               <div class="hex soft">2</div>
               <div class="body step-head">
-                <span class="kicker">الخطوة الثانية</span>
-                <h2>الرقم المحروق</h2>
-                <p class="lead">في حال الرقم المحروق، يُطلب <b>استخراج شريحة جديدة حصراً</b>، مع ذكر الرقم القديم للمطابقة قبل إتمام الاسترجاع.</p>
+                <span class="kicker">ثانيًا</span>
+                <h2>كلمة مرور التطبيق</h2>
+                <p class="lead">يجب أن يُدخلها <b>الزبون بنفسه على جواله</b> دون تدخّل من موظف خدمة العملاء. وإن امتنع ذلك على الزبون، يتدخّل الموظف بإدخالها — <b>على أن يُطلب من الزبون تغيير كلمة السر</b> بعد ذلك.</p>
               </div>
             </div>
-            <div class="block step avoid">
-              <div class="hex">3</div>
-              <div class="body step-head">
-                <span class="kicker">الخطوة الثالثة</span>
-                <h2>إعادة تأمين الوصول</h2>
-                <p class="lead">بعد إتمام الاسترجاع، أعِد تعيين الوصول وسلّم العميل بيانات الدخول الجديدة مع التذكير بالحفاظ على سرّيتها.</p>
+            <div class="block avoid">
+              <div class="note warn">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 16.5v.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div>
+                  <h4>ملاحظة — توثيق الحساب يندرج هنا</h4>
+                  <p>يندرج <b>«توثيق الحساب»</b> تحت عنوان «تعديل البيانات» — حيث يُوثَّق الحساب للزبون عن طريق استكمال إجراءاته. راجع الدليل الكامل من بطاقة <b>«توثيق حساب»</b> في قائمة الإجراءات، أو <button data-goto="verify" style="font-family:inherit; font-size:inherit; font-weight:800; color:#1d4ed8; background:none; border:none; cursor:pointer; text-decoration:underline; padding:0;">اضغط هنا للانتقال إليه مباشرة</button>.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1019,7 +1235,7 @@ main.wrap{ padding:38px 32px 70px; }
         <div class="proc-detail" data-detail="gov">
           <div class="detail-bar">
             <button class="back-btn js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg> عودة إلى قائمة الإجراءات</button>
-            <span class="detail-tag">إجراء 4 · الكتب الحكومية</span>
+            <span class="detail-tag">إجراء 5 · الكتب الحكومية</span>
           </div>
           <div class="vguide">
             <section class="hero avoid">
@@ -1054,11 +1270,64 @@ main.wrap{ padding:38px 32px 70px; }
           </div>
         </div>
 
+        <!-- DETAIL: SPECIAL OPS -->
+        <div class="proc-detail" data-detail="special">
+          <div class="detail-bar">
+            <button class="back-btn js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg> عودة إلى قائمة الإجراءات</button>
+            <span class="detail-tag">إجراء 6 · عمليات خاصة · 14 عملية</span>
+          </div>
+          <div class="vguide">
+            <section class="hero avoid">
+              <span class="hero-eyebrow"><svg class="hex-mark" viewBox="0 0 24 26" fill="none"><path d="M12 1l9.5 5.5v13L12 25 2.5 19.5v-13z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg> إجراء تشغيلي</span>
+              <h1>العمليات الخاصة</h1>
+              <p class="sub">عمليات غير اعتيادية تمرّ عبر المركز — أولها موثّق بالتفصيل، والبقية قيد استكمال أدلتها التفصيلية.</p>
+            </section>
+
+            <div class="block step avoid">
+              <div class="hex">1</div>
+              <div class="body step-head">
+                <span class="kicker">العملية الأولى</span>
+                <h2>استعادة حساب بموجب وكالة قانونية أو حصر إرث</h2>
+                <p class="lead">الوثائق المطلوبة: <b>وثيقة حصر إرث شرعي</b> · <b>وكالة قضائية</b> — ومنها الوصاية على القُصَّر.</p>
+              </div>
+            </div>
+
+            <div class="block avoid">
+              <p style="margin:0 0 10px; font-weight:800; font-size:13px; color:#0f172a;">باقي العمليات الخاصة</p>
+            </div>
+            <div class="mist-grid avoid" style="margin-top:6px;">
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>ربط شام كاش مع آيفون.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>تسجيل الخروج من حساب</b> — مثلاً عند تعطّل الجهاز؛ فمن أجل تسجيل دخول جديد لا بدّ من تسجيل خروج أولاً.</span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>رفع رقم الهاتف القديم.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>فك حظر محاولات تسجيل دخول متعددة.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>فك حظر 24 ساعة</b> — تجميد التحويل.</span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>استقبال زبائن VIP</b> — مالي وزارات مثلاً.</span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>شرح كيفية ربط واجهة البرمجة API.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>حالات سرقة واحتيال ونصب.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>طلبات تجميد حساب والاستفسار عنها.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>مشاكل تقنية.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>طلبات إنشاء حسابات تجارية.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>التحويل المتعدد.</b></span></div>
+              <div class="mist"><span class="x" style="background:#eff6ff; color:#1d4ed8;"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt"><b>الحسابات المعطلة.</b></span></div>
+            </div>
+
+            <div class="block avoid">
+              <div class="note info">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.7"/><path d="M12 8v4M12 15.5v.01" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div>
+                  <h4>قيد الدراسة</h4>
+                  <p>مسألة فتح حساب لأجنبي عن طريق جواز سفر، وآلية التحقق <b>KYC</b> — تُستكمل تفاصيلها في تحديث لاحق.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- DETAIL: OTHER -->
         <div class="proc-detail" data-detail="other">
           <div class="detail-bar">
             <button class="back-btn js-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg> عودة إلى قائمة الإجراءات</button>
-            <span class="detail-tag">إجراء 5 · خدمات أخرى</span>
+            <span class="detail-tag">إجراء 7 · خدمات أخرى</span>
           </div>
           <div class="vguide">
             <section class="hero avoid">
@@ -1176,7 +1445,8 @@ main.wrap{ padding:38px 32px 70px; }
   </main>
 
   <footer class="wrap" style="padding:20px 32px 30px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-    <span style="font-size:13px; color:#94a3b8;">ShamCash Operations Guide · V2</span>
+    <span style="font-size:13px; color:#94a3b8;">ShamCash Operations Guide · V2.1</span>
+    <span style="font-size:13px; color:#94a3b8;">Powered by Eng.OmarShamma</span>
     <span style="font-size:13px; color:#94a3b8;">دليل داخلي · سري للاستخدام التشغيلي</span>
   </footer>
 
@@ -1221,6 +1491,9 @@ main.wrap{ padding:38px 32px 70px; }
   }
   procCards.forEach(function(c){ c.addEventListener('click', function(){ openProc(c.dataset.proc); }); });
   backBtns.forEach(function(b){ b.addEventListener('click', backToList); });
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); openProc(el.dataset.goto); });
+  });
 
   /* ---- Accounts accordion (Tab 3) ---- */
   document.querySelectorAll('.acc-head').forEach(function(h){
