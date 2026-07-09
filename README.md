@@ -9,6 +9,7 @@ An interactive, right-to-left Arabic customer-service handbook for **ShamCash**,
 | File | Description |
 |------|-------------|
 | [`ShamCash_Handbook_v2.html`](ShamCash_Handbook_v2.html) | Interactive RTL handbook (single self-contained HTML, ~929 KB). Version **V2.1**. |
+| [`ShamCash_Handbook_PRD.pdf`](ShamCash_Handbook_PRD.pdf) | Arabic Product Requirements Document (print-ready PDF). |
 
 ## How to view
 
